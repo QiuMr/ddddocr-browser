@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.0.2
+
+- 新增「输出大小写」设置（原样 / 小写 / 大写）：实测模型常把只写小写字母的验证码读成大写，`hkfe → hKff`，字符对但大小写错；站点大小写敏感时用「小写」可找回这部分准确率
+- manifest 加入固定公钥，扩展 ID 恒为 `hidplldmgmdilgdnonafafadfbbhcbnd`；附自签 CRX（私钥不入库）
+- 新增 Windows 一键安装脚本（复制到 `%LOCALAPPDATA%`、生成试用启动器与卸载脚本）
+- 新增公开数据集准确率评测：`tools/eval_accuracy.py` + [docs/ACCURACY.md](docs/ACCURACY.md)
+
 ## 1.0.1
 
 - 记录里的来源只保留主机名，不带端口；本机 / 内网地址统一显示「本机页面」，避免看起来像有后端服务

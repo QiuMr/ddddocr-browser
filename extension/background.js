@@ -7,7 +7,8 @@ const DEFAULT_CFG = {
   auto: true,
   autoSubmit: false,
   showChip: 55,
-  autoScore: 80
+  autoScore: 80,
+  caseMode: 'asis'
 };
 
 let creating = null;

@@ -20,7 +20,8 @@
     auto: true,          // 自动识别高分候选
     autoSubmit: false,   // 填完是否自动提交
     showChip: 55,        // 显示悬浮按钮的最低分
-    autoScore: 80        // 自动识别的分数阈值
+    autoScore: 80,       // 自动识别的分数阈值
+    caseMode: 'asis'     // asis / lower / upper：输出大小写
   };
 
   let cfg = { ...DEFAULT_CFG };
@@ -302,7 +303,7 @@
       if (!res) throw new Error('扩展未响应，试试刷新页面');
       if (res.error) throw new Error(res.error);
 
-      const text = res.text || '';
+      const text = applyCase(res.text || '');
       rec.result = { text, conf: res.conf };
       rec.state = 'done';
       setChip(rec, text || '空', 'va-state-done',
@@ -321,6 +322,14 @@
     } finally {
       if (rec.state !== 'done' && rec.state !== 'error') rec.state = 'idle';
     }
+  }
+
+  /** 按设置统一输出的大小写：有些站点只认小写字母 */
+  function applyCase(t) {
+    if (!t) return t;
+    if (cfg.caseMode === 'lower') return t.toLowerCase();
+    if (cfg.caseMode === 'upper') return t.toUpperCase();
+    return t;
   }
 
   function setChip(rec, text, cls, title) {

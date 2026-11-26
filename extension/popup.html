@@ -84,6 +84,14 @@
     margin-top: 10px; text-align: center; font-size: 11.5px; font-weight: 700;
     color: #111; min-height: 16px;
   }
+  .seg { display: flex; gap: 4px; flex: 0 0 auto; }
+  .seg button {
+    height: 24px; padding: 0 9px; border-radius: 6px;
+    border: 1px solid #e6e6e6; background: #fff; color: #666;
+    font: 600 11px/1 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+  }
+  .seg button.on { background: #111; border-color: #111; color: #fff; }
 </style>
 </head>
 <body>
@@ -112,6 +120,17 @@
         <span class="hint">填完 0.45 秒后点表单提交按钮</span>
       </div>
       <div class="switch" id="sw-submit" data-key="autoSubmit"></div>
+    </div>
+    <div class="row">
+      <div>
+        <span class="label">输出大小写</span>
+        <span class="hint">只认小写字母的站点请选「小写」</span>
+      </div>
+      <div class="seg" id="seg-case">
+        <button data-case="asis">原样</button>
+        <button data-case="lower">小写</button>
+        <button data-case="upper">大写</button>
+      </div>
     </div>
   </div>
 

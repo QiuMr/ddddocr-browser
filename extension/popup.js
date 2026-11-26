@@ -1,6 +1,6 @@
 /* 验证码助手 · popup */
 
-const DEFAULT_CFG = { enabled: true, auto: true, autoSubmit: false, showChip: 55, autoScore: 80 };
+const DEFAULT_CFG = { enabled: true, auto: true, autoSubmit: false, showChip: 55, autoScore: 80, caseMode: 'asis' };
 const $ = (id) => document.getElementById(id);
 const toastEl = $('toast');
 
@@ -16,6 +16,12 @@ function paintSwitch(el, on, disabled) {
   el.classList.toggle('disabled', !!disabled);
 }
 
+function paintCase(mode) {
+  document.querySelectorAll('#seg-case button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.case === mode);
+  });
+}
+
 async function loadCfg() {
   const { cfg } = await chrome.storage.local.get('cfg');
   return { ...DEFAULT_CFG, ...(cfg || {}) };
@@ -26,6 +32,17 @@ async function init() {
   paintSwitch($('sw-enabled'), cfg.enabled, false);
   paintSwitch($('sw-auto'), cfg.auto, !cfg.enabled);
   paintSwitch($('sw-submit'), cfg.autoSubmit, !cfg.enabled);
+  paintCase(cfg.caseMode || 'asis');
+
+  document.querySelectorAll('#seg-case button').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const cur = await loadCfg();
+      const cfg2 = { ...cur, caseMode: btn.dataset.case };
+      await chrome.storage.local.set({ cfg: cfg2 });
+      paintCase(cfg2.caseMode);
+      toast('已设为' + btn.textContent, 1200);
+    });
+  });
 
   document.querySelectorAll('.switch').forEach((el) => {
     el.addEventListener('click', async () => {

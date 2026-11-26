@@ -20,3 +20,6 @@ dist/
 # 本地调试 profile
 profile/
 tmp/
+
+# 安装脚本旁边临时组装的扩展副本
+install/验证码助手/

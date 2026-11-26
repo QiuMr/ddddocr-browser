@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "验证码助手 · 本地识别",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "纯本地 ONNX 识别图片验证码，不联网、不上传；识别后自动填入输入框。",
   "minimum_chrome_version": "110",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtwUSTLHr0mmRxaZkOE7xTkDa/eseNOLlapcObSb2H2xhz2aJbg9EV/1+ksb6K260bhSWVaG7TQFNhFF7gfo1aTkYkbELqVIUHrm9L6nwVj62YrpYLmLAuP/uoYb/deSgPkpmxx0EXiR9FIZFw1Oo6qAX3BiACNHJzPBuT8FVwLB6o4lxmzOM3MYY6VHECgroLSnh41zKZ6TGeFd6TYMYfqVMgogpvYifMqzy/muN5oNkx4oXw4enXmEsF0ZiaxT4YNB1itPgT6g6NlcReejBBNkbZwe2O0Ez+q0Hc1IDIUEaGVqn/MeqvHD5R2MAJyVM8movSYLH8vQGW91/ZHPe+wIDAQAB",
 
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
