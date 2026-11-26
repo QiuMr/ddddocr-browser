@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "验证码助手 · 本地识别",
+  "version": "1.0.1",
+  "description": "纯本地 ONNX 识别图片验证码，不联网、不上传；识别后自动填入输入框。",
+  "minimum_chrome_version": "110",
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+
+  "permissions": ["offscreen", "storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+
+  "background": { "service_worker": "background.js" },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "验证码助手",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+
+  "commands": {
+    "scan-page": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "立即识别当前页面的验证码"
+    }
+  }
+}

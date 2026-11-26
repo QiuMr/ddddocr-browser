@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>验证码测试页</title>
+<style>
+  body { font: 14px/1.6 "Microsoft YaHei", sans-serif; padding: 40px; max-width: 760px; }
+  h2 { font-size: 16px; }
+  .box { display: flex; gap: 10px; align-items: center; margin: 14px 0 24px; }
+  img { border: 1px solid #ddd; border-radius: 6px; }
+  input { width: 160px; height: 32px; font-size: 15px; padding: 0 8px; border: 1px solid #ccc; border-radius: 6px; }
+  button { height: 32px; padding: 0 14px; border: 1px solid #111; background: #111; color: #fff; border-radius: 6px; }
+  #log { background: #f6f6f6; border-radius: 8px; padding: 12px; font-family: Consolas, monospace; font-size: 12px; white-space: pre-wrap; }
+  canvas { border: 1px solid #ddd; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <h2>用例 1：普通图片验证码（同源）</h2>
+  <form id="f1" class="box" action="javascript:void(0)">
+    <img id="cap1" src="./8205.jpg" alt="验证码" width="100" />
+    <input id="code1" name="code" type="text" placeholder="输入验证码" autocomplete="off" />
+    <button type="button" id="sub1">提交</button>
+  </form>
+
+  <h2>用例 2：canvas 画出来的验证码</h2>
+  <div class="box">
+    <canvas id="cap2" width="100" height="40"></canvas>
+    <input id="code2" type="text" placeholder="输入验证码" autocomplete="off" />
+  </div>
+
+  <h2>用例 3：换个名字的图（无关键词，仅靠位置与输入框）</h2>
+  <div class="box">
+    <img id="pic3" src="./8dfg.jpg" width="100" />
+    <input id="code3" type="text" placeholder="输入验证码" autocomplete="off" />
+  </div>
+
+  <h2>日志</h2>
+  <div id="log">waiting…</div>
+
+<script>
+  // canvas 用例：把 8205 画上去，模拟“画”出来的验证码
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.getElementById('cap2');
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  };
+  img.src = './8205.jpg';
+
+  const log = (s) => { document.getElementById('log').textContent = s; };
+
+  // 模拟用户点击：把还是“识”状态的悬浮按钮点掉，验证手动路径
+  setInterval(() => {
+    document.querySelectorAll('.va-chip').forEach((c) => {
+      if (c.textContent === '识') c.click();
+    });
+  }, 2000);
+  let lastSent = '';
+  setInterval(() => {
+    const v1 = document.getElementById('code1').value;
+    const v2 = document.getElementById('code2').value;
+    const v3 = document.getElementById('code3').value;
+    const chips = Array.from(document.querySelectorAll('.va-chip')).map(c => c.textContent + (c.title ? '{' + c.title + '}' : ''));
+    const key = [v1, v2, v3].join('|') + '#' + chips.join(',');
+    if (key === lastSent) return;
+    lastSent = key;
+    const payload = {
+      code1: v1, code2: v2, code3: v3,
+      chips,
+      log: document.getElementById('log').textContent,
+      ua: navigator.userAgent
+    };
+    log(`code1=${v1} code2=${v2} code3=${v3} chips=${chips.join('/')}`);
+    fetch('/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) }).catch(() => {});
+  }, 500);
+</script>
+</body>
+</html>

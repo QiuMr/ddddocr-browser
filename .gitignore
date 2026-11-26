@@ -1,0 +1,22 @@
+# 测试产物
+srv.log
+srv.err
+report.json
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 依赖与打包产物
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
+*.p12
+
+# 本地调试 profile
+profile/
+tmp/

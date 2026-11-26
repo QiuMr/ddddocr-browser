@@ -1,0 +1,62 @@
+/* 验证码助手：页面内的悬浮识别按钮 */
+.va-chip {
+  position: fixed;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: rgba(17, 17, 17, 0.55);
+  color: #fff;
+  font: 600 11px/1 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+  opacity: 0.94;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.va-chip:hover { transform: translateY(-1px); background: #000; opacity: 1; }
+.va-chip.va-state-solving { background: rgba(0, 0, 0, 0.9); }
+.va-chip.va-state-solving::after {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #fff;
+  animation: va-pulse 0.9s ease-in-out infinite;
+}
+.va-chip.va-state-done { background: #111; color: #fff; }
+.va-chip.va-collapsed {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 1px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+.va-chip.va-state-error { background: #8b1a1a; }
+/* 待机态做成小圆点，尽量少挡验证码本身 */
+.va-chip.va-state-idle {
+  background: rgba(17, 17, 17, 0.52);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 1px;
+  border-radius: 9px;
+  font-size: 10px;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+
+@keyframes va-pulse {
+  0%   { transform: scale(0.6); opacity: 0.6; }
+  50%  { transform: scale(1);   opacity: 1;   }
+  100% { transform: scale(0.6); opacity: 0.6; }
+}

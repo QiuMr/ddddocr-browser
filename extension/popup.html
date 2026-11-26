@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 324px;
+    background: #ffffff;
+    color: #111111;
+    font: 400 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { padding: 18px 18px 16px; }
+  h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
+  .sub { margin-top: 4px; color: #777; font-size: 11.5px; }
+
+  .card {
+    margin-top: 14px;
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f2f2f2;
+  }
+  .row:last-child { border-bottom: none; }
+  .row .label { font-weight: 700; font-size: 13.5px; }
+  .row .hint { display: block; margin-top: 2px; color: #999; font-weight: 400; font-size: 11px; }
+
+  .switch {
+    position: relative; width: 44px; height: 24px; border-radius: 12px;
+    background: #e5e5e5; cursor: pointer; flex: 0 0 auto;
+    transition: background 0.16s ease;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    transition: transform 0.16s ease;
+  }
+  .switch.on { background: #111; }
+  .switch.on::after { transform: translateX(20px); }
+  .switch.disabled { opacity: 0.45; pointer-events: none; }
+
+  .stats { display: flex; padding: 14px 6px; }
+  .stat { flex: 1; text-align: center; }
+  .stat b { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; }
+  .stat span { color: #999; font-size: 10.5px; }
+
+  button.primary {
+    margin-top: 14px; width: 100%; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border: none; border-radius: 12px;
+    background: #111; color: #fff;
+    font: 800 14px/1 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    letter-spacing: 0.6px; cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  button.primary:hover { background: #000; transform: translateY(-1px); }
+  button.primary:active { transform: translateY(0); }
+  button.primary.working { background: #333; pointer-events: none; }
+
+  .recent { margin-top: 14px; }
+  .recent-title { font-weight: 800; font-size: 12px; color: #111; margin-bottom: 6px; }
+  .item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; margin-bottom: 6px;
+    background: #fafafa; border-radius: 10px;
+    font-size: 12px;
+  }
+  .item .txt { font-weight: 800; letter-spacing: 1px; }
+  .item .meta { color: #999; font-size: 10.5px; margin-left: 8px; }
+  .empty { color: #bbb; font-size: 11.5px; text-align: center; padding: 10px 0; }
+
+  footer {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid #f2f2f2;
+    color: #aaa; font-size: 10.5px; text-align: center; line-height: 1.6;
+  }
+  .toast {
+    margin-top: 10px; text-align: center; font-size: 11.5px; font-weight: 700;
+    color: #111; min-height: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>验证码助手</h1>
+  <div class="sub">本地 ONNX 识别 · 不联网 · 不上传</div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <span class="label">启用</span>
+        <span class="hint">关掉后页面不再出现悬浮按钮</span>
+      </div>
+      <div class="switch" id="sw-enabled" data-key="enabled"></div>
+    </div>
+    <div class="row">
+      <div>
+        <span class="label">自动识别</span>
+        <span class="hint">高置信候选自动认，否则点击悬浮按钮</span>
+      </div>
+      <div class="switch" id="sw-auto" data-key="auto"></div>
+    </div>
+    <div class="row">
+      <div>
+        <span class="label">自动提交</span>
+        <span class="hint">填完 0.45 秒后点表单提交按钮</span>
+      </div>
+      <div class="switch" id="sw-submit" data-key="autoSubmit"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b id="st-count">0</b><span>识别次数</span></div>
+      <div class="stat"><b id="st-avg">—</b><span>平均耗时</span></div>
+      <div class="stat"><b id="st-load">—</b><span>模型加载</span></div>
+    </div>
+  </div>
+
+  <button class="primary" id="btn-scan">识别当前页验证码</button>
+  <div class="toast" id="toast"></div>
+
+  <div class="recent">
+    <div class="recent-title">最近识别</div>
+    <div id="recent-list"><div class="empty">还没有记录</div></div>
+  </div>
+
+  <footer>
+    模型 19.8 MB · 运行时 14.9 MB<br />
+    全部推理在你本机完成，图片不出浏览器
+  </footer>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
